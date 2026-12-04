@@ -32,7 +32,11 @@ jobs:
       run: docker compose build
       
     - name: Create-DB
-      run: docker compose up -d
+      run: docker compose up --wait --wait-timeout 60 postgres
+
+    - name: Show PostgreSQL logs on failure
+      if: ${{ failure() }}
+      run: docker compose logs postgres
 
     - name: Test
       run: go test -v main_test.go 
